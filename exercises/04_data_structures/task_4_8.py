@@ -26,3 +26,8 @@
 """
 
 ip = "192.168.3.1"
+
+octets = ip.split(".")
+bin_octets = [format(int(octet), "08b") for octet in octets]
+print("{:10}{:10}{:10}{:10}".format(*octets))
+print("{:10}{:10}{:10}{:10}".format(*bin_octets))

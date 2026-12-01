@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Задание 5.2
@@ -30,3 +31,20 @@ Out[1]: '11111111111111111111111111110000'
 
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
+
+ip, mask = input("Введите IP-сеть в формате 10.1.1.0/24: ").split("/")
+mask = int(mask)
+octets = ip.split(".")
+bin_octets = [format(int(octet), "08b") for octet in octets]
+mask_bin = "1" * mask + "0" * (32 - mask)
+mask_octets = [str(int(mask_bin[i:i + 8], 2)) for i in range(0, 32, 8)]
+mask_bin_octets = [mask_bin[i:i + 8] for i in range(0, 32, 8)]
+
+print("Network:")
+print("{:10}{:10}{:10}{:10}".format(*octets))
+print("{:10}{:10}{:10}{:10}".format(*bin_octets))
+print()
+print("Mask:")
+print(f"/{mask}")
+print("{:10}{:10}{:10}{:10}".format(*mask_octets))
+print("{:10}{:10}{:10}{:10}".format(*mask_bin_octets))

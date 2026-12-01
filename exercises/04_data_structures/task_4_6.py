@@ -28,3 +28,11 @@ Next-Hop              {}
 Last update           {}
 Outbound Interface    {}
 """
+
+parts = ospf_route.split()
+prefix = parts[0]
+ad_metric = parts[1].strip("[]")
+next_hop = parts[3].rstrip(",")
+last_update = parts[4].rstrip(",")
+outbound_interface = parts[5]
+print(template.format(prefix, ad_metric, next_hop, last_update, outbound_interface))

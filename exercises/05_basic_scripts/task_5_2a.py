@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Задание 5.2a
@@ -49,3 +50,23 @@ bin_ip = "00001010000000010000000111000011"
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+
+ip, mask = input("Введите IP-сеть в формате 10.0.1.1/24: ").split("/")
+mask = int(mask)
+octets = ip.split(".")
+ip_bin = "".join(format(int(octet), "08b") for octet in octets)
+network_bin = ip_bin[:mask] + "0" * (32 - mask)
+network_octets = [str(int(network_bin[i:i + 8], 2)) for i in range(0, 32, 8)]
+network_bin_octets = [network_bin[i:i + 8] for i in range(0, 32, 8)]
+mask_bin = "1" * mask + "0" * (32 - mask)
+mask_octets = [str(int(mask_bin[i:i + 8], 2)) for i in range(0, 32, 8)]
+mask_bin_octets = [mask_bin[i:i + 8] for i in range(0, 32, 8)]
+
+print("Network:")
+print("{:10}{:10}{:10}{:10}".format(*network_octets))
+print("{:10}{:10}{:10}{:10}".format(*network_bin_octets))
+print()
+print("Mask:")
+print(f"/{mask}")
+print("{:10}{:10}{:10}{:10}".format(*mask_octets))
+print("{:10}{:10}{:10}{:10}".format(*mask_bin_octets))

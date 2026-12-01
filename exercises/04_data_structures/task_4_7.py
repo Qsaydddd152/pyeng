@@ -16,3 +16,7 @@
 """
 
 mac = "AAAA:BBBB:CCCC"
+
+mac_digits = mac.replace(":", "")
+result = "".join(format(int(char, 16), "04b") for char in mac_digits)
+print(result)

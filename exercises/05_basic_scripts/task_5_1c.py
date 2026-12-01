@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Задание 5.1c
@@ -49,3 +50,8 @@ london_co = {
         "routing": True,
     },
 }
+
+device = input("Введите имя устройства: ")
+parameters = ", ".join(london_co[device].keys())
+parameter = input(f"Введите имя параметра ({parameters}): ")
+print(london_co[device].get(parameter, "Такого параметра нет"))

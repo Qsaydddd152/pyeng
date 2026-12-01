@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Задание 5.1a
@@ -44,3 +45,7 @@ london_co = {
         "routing": True,
     },
 }
+
+device = input("Введите имя устройства: ")
+parameter = input("Введите имя параметра: ")
+print(london_co[device][parameter])
