@@ -64,3 +64,31 @@ def ignore_command(command, ignore):
         if word in command:
             ignore_status = True
     return ignore_status
+
+# ===== Решение =====
+
+def convert_config_to_dict(config_filename):
+    result = {}
+    current = None
+
+    with open(config_filename) as f:
+        for line in f:
+            line = line.rstrip()
+
+            if not line or line.startswith("!"):
+                continue
+            if ignore_command(line, ignore):
+                continue
+
+            if not line.startswith(" "):
+                current = line
+                result[current] = []
+            elif current is not None:
+                result[current].append(line.strip())
+
+    return result
+
+
+from pprint import pprint
+
+pprint(convert_config_to_dict("config_sw1.txt"), width=100)

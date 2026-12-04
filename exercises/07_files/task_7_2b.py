@@ -17,3 +17,23 @@
 """
 
 ignore = ["duplex", "alias", "configuration"]
+
+# ===== Решение =====
+
+import sys
+
+src_filename = sys.argv[1]
+dst_filename = sys.argv[2]
+
+with open(src_filename) as src, open(dst_filename, "w") as dst:
+    for line in src:
+        if line.startswith("!") or not line.strip():
+            continue
+
+        skip = False
+        for word in ignore:
+            if word in line:
+                skip = True
+
+        if not skip:
+            dst.write(line.rstrip() + "\n")

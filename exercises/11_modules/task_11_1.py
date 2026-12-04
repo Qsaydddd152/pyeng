@@ -44,7 +44,21 @@ def parse_cdp_neighbors(command_output):
     Плюс учимся работать с таким выводом.
     """
 
+    result = {}
+    local_device = command_output.split(">")[0].strip()
+
+    for line in command_output.splitlines():
+        parts = line.split()
+        if len(parts) >= 6 and parts[1] in ("Eth", "Fa", "Gi", "Te"):
+            local_intf = parts[1] + parts[2]
+            remote_intf = parts[-2] + parts[-1]
+            result[(local_device, local_intf)] = (parts[0], remote_intf)
+
+    return result
+
 
 if __name__ == "__main__":
+    from pprint import pprint
+
     with open("sh_cdp_n_sw1.txt") as f:
-        print(parse_cdp_neighbors(f.read()))
+        pprint(parse_cdp_neighbors(f.read()), width=100)

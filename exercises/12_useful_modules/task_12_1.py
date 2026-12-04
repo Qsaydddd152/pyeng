@@ -17,3 +17,30 @@ IP-адрес считается доступным, если выполнени
 
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
+
+# ===== Решение =====
+
+import subprocess
+from platform import system
+
+
+def ping_ip_addresses(ip_addresses):
+    reachable = []
+    unreachable = []
+    param = "-n" if system().lower() == "windows" else "-c"
+
+    for ip in ip_addresses:
+        result = subprocess.run(
+            ["ping", param, "1", ip],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        if result.returncode == 0:
+            reachable.append(ip)
+        else:
+            unreachable.append(ip)
+
+    return reachable, unreachable
+
+
+print(ping_ip_addresses(["1.1.1.1", "8.8.8.8", "8.8.4.4", "8.8.7.1"]))

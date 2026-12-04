@@ -20,3 +20,11 @@
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+
+# ===== Решение =====
+
+with open("CAM_table.txt") as f:
+    for line in f:
+        parts = line.split()
+        if len(parts) == 4 and parts[0].isdigit():
+            print(f"{parts[0]:<9}{parts[1]:<18}{parts[3]}")

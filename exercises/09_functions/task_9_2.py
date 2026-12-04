@@ -60,3 +60,20 @@ trunk_config_2 = {
     "FastEthernet0/15": [111, 130],
     "FastEthernet0/14": [117],
 }
+
+# ===== Решение =====
+
+def generate_trunk_config(intf_vlan_mapping, trunk_template):
+    result = []
+    for intf, vlans in intf_vlan_mapping.items():
+        result.append(f"interface {intf}")
+        for command in trunk_template:
+            if command.endswith("allowed vlan"):
+                vlan_line = ",".join(str(vlan) for vlan in vlans)
+                result.append(f"{command} {vlan_line}")
+            else:
+                result.append(command)
+    return result
+
+
+print("\n".join(generate_trunk_config(trunk_config, trunk_mode_template)))

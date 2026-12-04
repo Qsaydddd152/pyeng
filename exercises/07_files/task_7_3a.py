@@ -40,3 +40,16 @@
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+
+# ===== Решение =====
+
+mac_table = []
+
+with open("CAM_table.txt") as f:
+    for line in f:
+        parts = line.split()
+        if len(parts) == 4 and parts[0].isdigit():
+            mac_table.append([int(parts[0]), parts[1], parts[3]])
+
+for vlan, mac_address, port in sorted(mac_table):
+    print(f"{vlan:<9}{mac_address:<18}{port}")

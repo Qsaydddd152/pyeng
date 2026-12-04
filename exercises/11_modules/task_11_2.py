@@ -34,3 +34,20 @@ infiles = [
     "sh_cdp_n_r2.txt",
     "sh_cdp_n_r3.txt",
 ]
+
+# ===== Решение =====
+
+from task_11_1 import parse_cdp_neighbors
+
+
+def create_network_map(filenames):
+    network_map = {}
+    for filename in filenames:
+        with open(filename) as f:
+            network_map.update(parse_cdp_neighbors(f.read()))
+    return network_map
+
+
+from pprint import pprint
+
+pprint(create_network_map(infiles), width=100)

@@ -34,3 +34,30 @@
  '172.21.41.129', '172.21.41.130', '172.21.41.131', '172.21.41.132']
 
 """
+
+# ===== Решение =====
+
+def convert_ranges_to_ip_list(ip_addresses):
+    result = []
+
+    for item in ip_addresses:
+        if "-" not in item:
+            result.append(item)
+            continue
+
+        start, end = item.split("-")
+        start_octets = start.split(".")
+
+        if "." in end:
+            end_last = int(end.split(".")[-1])
+        else:
+            end_last = int(end)
+
+        for last_octet in range(int(start_octets[-1]), end_last + 1):
+            octets = start_octets[:-1] + [str(last_octet)]
+            result.append(".".join(octets))
+
+    return result
+
+
+print(convert_ranges_to_ip_list(["8.8.4.4", "1.1.1.1-3", "172.21.41.128-172.21.41.132"]))

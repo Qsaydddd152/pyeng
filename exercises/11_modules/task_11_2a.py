@@ -80,3 +80,22 @@ infiles = [
     "sh_cdp_n_r2.txt",
     "sh_cdp_n_r3.txt",
 ]
+
+from task_11_2 import create_network_map
+
+
+def unique_network_map(topology_dict):
+    result = {}
+    seen_links = set()
+
+    for key, value in topology_dict.items():
+        link = frozenset((key, value))
+        if link not in seen_links:
+            seen_links.add(link)
+            result[key] = value
+
+    return result
+
+
+topology = create_network_map(infiles)
+print(unique_network_map(topology))

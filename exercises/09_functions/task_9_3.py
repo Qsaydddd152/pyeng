@@ -23,3 +23,27 @@
 
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
+
+# ===== Решение =====
+
+def get_int_vlan_map(config_filename):
+    access = {}
+    trunk = {}
+    current = None
+
+    with open(config_filename) as f:
+        for line in f:
+            if line.startswith("interface"):
+                current = line.split()[1]
+            elif "switchport access vlan" in line:
+                access[current] = int(line.split()[-1])
+            elif "switchport trunk allowed vlan" in line:
+                vlans = line.split()[-1].split(",")
+                trunk[current] = [int(vlan) for vlan in vlans]
+
+    return access, trunk
+
+
+from pprint import pprint
+
+pprint(get_int_vlan_map("config_sw1.txt"), width=100)
