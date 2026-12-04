@@ -98,4 +98,7 @@ def unique_network_map(topology_dict):
 
 
 topology = create_network_map(infiles)
-print(unique_network_map(topology))
+
+from pprint import pprint
+
+pprint(unique_network_map(topology), width=100)

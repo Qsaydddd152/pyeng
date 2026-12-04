@@ -48,6 +48,7 @@ def create_network_map(filenames):
     return network_map
 
 
-from pprint import pprint
+if __name__ == "__main__":
+    from pprint import pprint
 
-pprint(create_network_map(infiles), width=100)
+    pprint(create_network_map(infiles), width=100)
