@@ -51,24 +51,24 @@ switchport mode trunk
 switchport trunk allowed vlan 2,3,4,5
 """
 
-access_template = [
-    "switchport mode access",
-    "switchport access vlan {}",
-    "switchport nonegotiate",
-    "spanning-tree portfast",
-    "spanning-tree bpduguard enable",
-]
+access_template = [  # создаем список access_template
+    "switchport mode access",  # передаем очередной элемент
+    "switchport access vlan {}",  # передаем очередной элемент
+    "switchport nonegotiate",  # передаем очередной элемент
+    "spanning-tree portfast",  # передаем очередной элемент
+    "spanning-tree bpduguard enable",  # передаем очередной элемент
+]  # выполняем эту строку
 
-trunk_template = [
-    "switchport trunk encapsulation dot1q",
-    "switchport mode trunk",
-    "switchport trunk allowed vlan {}",
-]
+trunk_template = [  # создаем список trunk_template
+    "switchport trunk encapsulation dot1q",  # передаем очередной элемент
+    "switchport mode trunk",  # передаем очередной элемент
+    "switchport trunk allowed vlan {}",  # передаем очередной элемент
+]  # выполняем эту строку
 
-mode = input("Введите режим работы интерфейса (access/trunk): ")
-interface = input("Введите тип и номер интерфейса: ")
-vlan = input("Введите номер влан(ов): ")
+mode = input("Введите режим работы интерфейса (access/trunk): ")  # запрашиваем данные у пользователя и сохраняем в mode
+interface = input("Введите тип и номер интерфейса: ")  # запрашиваем данные у пользователя и сохраняем в interface
+vlan = input("Введите номер влан(ов): ")  # запрашиваем данные у пользователя и сохраняем в vlan
 
-templates = {"access": access_template, "trunk": trunk_template}
-print(f"interface {interface}")
-print("\n".join(templates[mode]).format(vlan))
+templates = {"access": access_template, "trunk": trunk_template}  # создаем словарь templates
+print(f"interface {interface}")  # выводим результат
+print("\n".join(templates[mode]).format(vlan))  # выводим результат

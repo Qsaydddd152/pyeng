@@ -32,3 +32,26 @@ object network LOCAL_10.1.9.5
 
 Во всех правилах для ASA интерфейсы будут одинаковыми (inside,outside).
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def convert_ios_nat_to_asa(cisco_ios, cisco_asa):  # объявляем функцию convert_ios_nat_to_asa
+    regex = (  # создаем кортеж regex
+        "tcp (?P<local_ip>\S+) +(?P<lport>\d+) +interface +\S+ (?P<outside_port>\d+)"  # выполняем эту строку
+    )  # выполняем эту строку
+    asa_template = (  # создаем кортеж asa_template
+        "object network LOCAL_{local_ip}\n"  # выполняем эту строку
+        " host {local_ip}\n"  # выполняем эту строку
+        " nat (inside,outside) static interface service tcp {lport} {outside_port}\n"  # выполняем эту строку
+    )  # выполняем эту строку
+    with open(cisco_ios) as f, open(cisco_asa, "w") as asa_nat_cfg:  # открываем файл
+        data = re.finditer(regex, f.read())  # вызываем re.finditer и сохраняем результат в data
+        for match in data:  # перебираем элементы
+            asa_nat_cfg.write(asa_template.format(**match.groupdict()))  # вызываем asa_nat_cfg.write
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    convert_ios_nat_to_asa("cisco_nat_config.txt", "cisco_asa_config.txt")  # вызываем convert_ios_nat_to_asa

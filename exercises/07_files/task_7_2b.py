@@ -16,24 +16,24 @@
 
 """
 
-ignore = ["duplex", "alias", "configuration"]
+ignore = ["duplex", "alias", "configuration"]  # создаем список ignore
 
 # ===== Решение =====
 
-import sys
+import sys  # подключаем модуль sys
 
-src_filename = sys.argv[1]
-dst_filename = sys.argv[2]
+src_filename = sys.argv[1]  # сохраняем значение в src_filename
+dst_filename = sys.argv[2]  # сохраняем значение в dst_filename
 
-with open(src_filename) as src, open(dst_filename, "w") as dst:
-    for line in src:
-        if line.startswith("!") or not line.strip():
-            continue
+with open(src_filename) as src, open(dst_filename, "w") as dst:  # открываем файл
+    for line in src:  # перебираем элементы
+        if line.startswith("!") or not line.strip():  # проверяем условие
+            continue  # переходим к следующей итерации
 
-        skip = False
-        for word in ignore:
-            if word in line:
-                skip = True
+        skip = False  # сохраняем значение в skip
+        for word in ignore:  # перебираем элементы
+            if word in line:  # проверяем условие
+                skip = True  # сохраняем значение в skip
 
-        if not skip:
-            dst.write(line.rstrip() + "\n")
+        if not skip:  # проверяем условие
+            dst.write(line.rstrip() + "\n")  # вызываем dst.write

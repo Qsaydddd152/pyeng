@@ -25,9 +25,9 @@
 проверять результат.
 """
 
-ip = "192.168.3.1"
+ip = "192.168.3.1"  # исходный IP-адрес
 
-octets = ip.split(".")
-bin_octets = [format(int(octet), "08b") for octet in octets]
-print("{:10}{:10}{:10}{:10}".format(*octets))
-print("{:10}{:10}{:10}{:10}".format(*bin_octets))
+octets = ip.split(".")  # разбиваем адрес на октеты
+bin_octets = [format(int(octet), "08b") for octet in octets]  # каждый октет переводим в 8-битный двоичный вид
+print("{:10}{:10}{:10}{:10}".format(*octets))  # выводим десятичные октеты столбцами
+print("{:10}{:10}{:10}{:10}".format(*bin_octets))  # выводим двоичные октеты столбцами

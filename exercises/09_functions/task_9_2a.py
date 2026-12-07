@@ -36,12 +36,14 @@
 """
 
 
+# Шаблон команд для настройки порта в режиме trunk
 trunk_mode_template = [
     "switchport mode trunk",
     "switchport trunk native vlan 999",
     "switchport trunk allowed vlan",
 ]
 
+# Словарь с соответствием интерфейс - список VLAN
 trunk_config = {
     "FastEthernet0/1": [10, 20, 30],
     "FastEthernet0/2": [11, 30],
@@ -50,20 +52,37 @@ trunk_config = {
 
 # ===== Решение =====
 
+# Функция возвращает словарь с командами для каждого trunk-интерфейса
 def generate_trunk_config(intf_vlan_mapping, trunk_template):
+    # Создаем пустой словарь для результата
     result = {}
+    # Перебираем пары интерфейс - список VLAN
     for intf, vlans in intf_vlan_mapping.items():
+        # Создаем список команд для текущего интерфейса
         commands = []
+        # Перебираем команды шаблона trunk-порта
         for command in trunk_template:
+            # Проверяем, что команда задает список разрешенных VLAN
             if command.endswith("allowed vlan"):
+                # Преобразуем номера VLAN в строки и объединяем через запятую
                 vlan_line = ",".join(str(vlan) for vlan in vlans)
+                # Добавляем к команде строку с номерами VLAN
                 commands.append(f"{command} {vlan_line}")
+            # Для всех остальных команд шаблона
             else:
+                # Добавляем команду без изменений
                 commands.append(command)
+        # Сохраняем список команд по имени интерфейса
         result[intf] = commands
+    # Возвращаем готовый словарь команд
     return result
 
 
-for intf, commands in generate_trunk_config(trunk_config, trunk_mode_template).items():
-    print(intf)
-    print("\n".join(" " + command for command in commands))
+# Демонстрация работы функции при запуске файла напрямую
+if __name__ == "__main__":
+    # Перебираем интерфейсы и их команды в результате работы функции
+    for intf, commands in generate_trunk_config(trunk_config, trunk_mode_template).items():
+        # Выводим имя интерфейса
+        print(intf)
+        # Выводим команды интерфейса с отступом
+        print("\n".join(" " + command for command in commands))

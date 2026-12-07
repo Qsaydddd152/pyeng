@@ -105,3 +105,51 @@ R3#
 
 Для выполнения задания можно создавать любые дополнительные функции.
 """
+
+# -*- coding: utf-8 -*-
+
+from itertools import repeat  # импортируем нужные имена из модуля itertools
+from concurrent.futures import ThreadPoolExecutor, as_completed  # импортируем нужные имена из модуля concurrent.futures
+
+from netmiko import ConnectHandler, NetMikoTimeoutException  # импортируем нужные имена из модуля netmiko
+import yaml  # подключаем модуль yaml
+
+
+def send_show_command(device, command):  # объявляем функцию send_show_command
+    with ConnectHandler(**device) as ssh:  # используем контекстный менеджер
+        ssh.enable()  # вызываем ssh.enable
+        result = ssh.send_command(command)  # вызываем ssh.send_command и сохраняем результат в result
+        prompt = ssh.find_prompt()  # вызываем ssh.find_prompt и сохраняем результат в prompt
+    return f"{prompt}{command}\n{result}\n"  # возвращаем результат
+
+
+def send_cfg_commands(device, commands):  # объявляем функцию send_cfg_commands
+    with ConnectHandler(**device) as ssh:  # используем контекстный менеджер
+        ssh.enable()  # вызываем ssh.enable
+        result = ssh.send_config_set(commands)  # вызываем ssh.send_config_set и сохраняем результат в result
+    return f"{result}\n"  # возвращаем результат
+
+
+def send_commands_to_devices(devices, filename, *, show=None, config=None, limit=3):  # объявляем функцию send_commands_to_devices
+    if show and config:  # проверяем условие
+        raise ValueError("Only one of the show/config arguments can be passed")  # выбрасываем исключение
+    elif show is None and config is None:  # проверяем дополнительное условие
+        raise ValueError("You need to pass one of the show/config arguments")  # выбрасываем исключение
+
+    with ThreadPoolExecutor(max_workers=limit) as executor:  # используем контекстный менеджер
+        if show:  # проверяем условие
+            futures = [executor.submit(send_show_command, device, show) for device in devices]  # создаем список futures
+        elif config:  # проверяем дополнительное условие
+            futures = [executor.submit(send_cfg_commands, device, config) for device in devices]  # создаем список futures
+
+        with open(filename, "w") as f:  # открываем файл
+            for future in futures:  # перебираем элементы
+                f.write(future.result())  # вызываем f.write
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    command = "sh ip int br"  # формируем строку и сохраняем в command
+    with open("devices.yaml") as f:  # открываем файл
+        devices = yaml.safe_load(f)  # вызываем yaml.safe_load и сохраняем результат в devices
+    send_commands_to_devices(devices, show=command, filename="result.txt")  # вызываем send_commands_to_devices
+    send_commands_to_devices(devices, config="logging 10.5.5.5", filename="result.txt")  # вызываем send_commands_to_devices

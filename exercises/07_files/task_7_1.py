@@ -17,17 +17,17 @@ Outbound Interface    FastEthernet0/0
 
 # ===== Решение =====
 
-with open("ospf.txt") as f:
-    for line in f:
-        route = line.split()
-        prefix = route[1]
-        ad_metric = route[2].strip("[]")
-        next_hop = route[4].rstrip(",")
-        last_update = route[5].rstrip(",")
-        outbound = route[6]
+with open("ospf.txt") as f:  # открываем файл
+    for line in f:  # перебираем элементы
+        route = line.split()  # вызываем line.split и сохраняем результат в route
+        prefix = route[1]  # сохраняем значение в prefix
+        ad_metric = route[2].strip("[]")  # сохраняем значение в ad_metric
+        next_hop = route[4].rstrip(",")  # сохраняем значение в next_hop
+        last_update = route[5].rstrip(",")  # сохраняем значение в last_update
+        outbound = route[6]  # сохраняем значение в outbound
 
-        print(f"{'Prefix':22}{prefix}")
-        print(f"{'AD/Metric':22}{ad_metric}")
-        print(f"{'Next-Hop':22}{next_hop}")
-        print(f"{'Last update':22}{last_update}")
-        print(f"{'Outbound Interface':22}{outbound}")
+        print(f"{'Prefix':22}{prefix}")  # выводим результат
+        print(f"{'AD/Metric':22}{ad_metric}")  # выводим результат
+        print(f"{'Next-Hop':22}{next_hop}")  # выводим результат
+        print(f"{'Last update':22}{last_update}")  # выводим результат
+        print(f"{'Outbound Interface':22}{outbound}")  # выводим результат

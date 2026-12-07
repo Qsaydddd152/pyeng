@@ -43,18 +43,21 @@
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
 
+# Шаблон команд для настройки порта в режиме trunk
 trunk_mode_template = [
     "switchport mode trunk",
     "switchport trunk native vlan 999",
     "switchport trunk allowed vlan",
 ]
 
+# Первый словарь с соответствием интерфейс - список VLAN
 trunk_config = {
     "FastEthernet0/1": [10, 20, 30],
     "FastEthernet0/2": [11, 30],
     "FastEthernet0/4": [17],
 }
 
+# Второй словарь с соответствием интерфейс - список VLAN для проверки
 trunk_config_2 = {
     "FastEthernet0/11": [120, 131],
     "FastEthernet0/15": [111, 130],
@@ -63,17 +66,31 @@ trunk_config_2 = {
 
 # ===== Решение =====
 
+# Функция генерирует конфигурацию для trunk-портов
 def generate_trunk_config(intf_vlan_mapping, trunk_template):
+    # Создаем пустой список для итоговых команд
     result = []
+    # Перебираем пары интерфейс - список VLAN
     for intf, vlans in intf_vlan_mapping.items():
+        # Добавляем команду перехода в режим интерфейса
         result.append(f"interface {intf}")
+        # Перебираем команды шаблона trunk-порта
         for command in trunk_template:
+            # Проверяем, что команда задает список разрешенных VLAN
             if command.endswith("allowed vlan"):
+                # Преобразуем номера VLAN в строки и объединяем через запятую
                 vlan_line = ",".join(str(vlan) for vlan in vlans)
+                # Добавляем к команде строку с номерами VLAN
                 result.append(f"{command} {vlan_line}")
+            # Для всех остальных команд шаблона
             else:
+                # Добавляем команду без изменений
                 result.append(command)
+    # Возвращаем готовый список команд
     return result
 
 
-print("\n".join(generate_trunk_config(trunk_config, trunk_mode_template)))
+# Демонстрация работы функции при запуске файла напрямую
+if __name__ == "__main__":
+    # Выводим конфигурацию для словаря trunk_config
+    print("\n".join(generate_trunk_config(trunk_config, trunk_mode_template)))

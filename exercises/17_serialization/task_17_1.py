@@ -31,3 +31,29 @@ sw3,00:E9:22:11:A6:50,100.1.1.7,3,FastEthernet0/21
 sw2_dhcp_snooping.txt, sw3_dhcp_snooping.txt.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import csv  # подключаем модуль csv
+import re  # подключаем модуль re
+import glob  # подключаем модуль glob
+
+
+def write_dhcp_snooping_to_csv(filenames, output):  # объявляем функцию write_dhcp_snooping_to_csv
+    regex = r"(\S+) +(\S+) +\d+ +\S+ +(\d+) +(\S+)"  # сохраняем значение в regex
+    with open(output, "w", newline="") as dest:  # открываем файл
+        writer = csv.writer(dest)  # вызываем csv.writer и сохраняем результат в writer
+        writer.writerow(["switch", "mac", "ip", "vlan", "interface"])  # вызываем writer.writerow
+        for filename in filenames:  # перебираем элементы
+            switch = re.search("([^/]+)_dhcp_snooping.txt", filename).group(1)  # вызываем re.search и сохраняем результат в switch
+            with open(filename) as f:  # открываем файл
+                for line in f:  # перебираем элементы
+                    match = re.search(regex, line)  # вызываем re.search и сохраняем результат в match
+                    if match:  # проверяем условие
+                        writer.writerow([switch, *match.groups()])  # вызываем writer.writerow
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    sh_dhcp_snoop_files = glob.glob("*_dhcp_snooping.txt")  # вызываем glob.glob и сохраняем результат в sh_dhcp_snoop_files
+    print(sh_dhcp_snoop_files)  # выводим результат
+    write_dhcp_snooping_to_csv(sh_dhcp_snoop_files, "example_csv.csv")  # вызываем write_dhcp_snooping_to_csv

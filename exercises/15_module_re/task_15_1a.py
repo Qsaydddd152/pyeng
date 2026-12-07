@@ -24,3 +24,20 @@
 а не ввод пользователя.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def get_ip_from_cfg(config):  # объявляем функцию get_ip_from_cfg
+    with open(config) as f:  # открываем файл
+        regex = re.compile(  # вызываем re.compile и сохраняем результат в regex
+            r"interface (?P<intf>\S+)\n"  # выполняем эту строку
+            r"( .*\n)*"  # выполняем эту строку
+            r" ip address (?P<ip>\S+) (?P<mask>\S+)"  # выполняем эту строку
+        )  # выполняем эту строку
+        match = regex.finditer(f.read())  # вызываем regex.finditer и сохраняем результат в match
+
+    result = {m.group("intf"): m.group("ip", "mask") for m in match}  # создаем словарь result
+    return result  # возвращаем результат

@@ -43,13 +43,13 @@
 
 # ===== Решение =====
 
-mac_table = []
+mac_table = []  # создаем список mac_table
 
-with open("CAM_table.txt") as f:
-    for line in f:
-        parts = line.split()
-        if len(parts) == 4 and parts[0].isdigit():
-            mac_table.append([int(parts[0]), parts[1], parts[3]])
+with open("CAM_table.txt") as f:  # открываем файл
+    for line in f:  # перебираем элементы
+        parts = line.split()  # вызываем line.split и сохраняем результат в parts
+        if len(parts) == 4 and parts[0].isdigit():  # проверяем условие
+            mac_table.append([int(parts[0]), parts[1], parts[3]])  # добавляем элемент в список mac_table
 
-for vlan, mac_address, port in sorted(mac_table):
-    print(f"{vlan:<9}{mac_address:<18}{port}")
+for vlan, mac_address, port in sorted(mac_table):  # перебираем элементы
+    print(f"{vlan:<9}{mac_address:<18}{port}")  # выводим результат

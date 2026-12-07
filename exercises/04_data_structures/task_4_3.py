@@ -21,7 +21,7 @@
 проверять результат.
 """
 
-config = "switchport trunk allowed vlan 1,3,10,20,30,100"
+config = "switchport trunk allowed vlan 1,3,10,20,30,100"  # строка конфигурации с номерами VLAN
 
-result = config.split()[-1].split(",")
-print(result)
+result = config.split()[-1].split(",")  # берём последний элемент со списком VLAN и делим по запятым
+print(result)  # выводим полученный список VLAN

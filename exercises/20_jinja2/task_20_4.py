@@ -32,3 +32,4 @@ interface Gi0/10
 Не копируйте код функции generate_config.
 
 """
+

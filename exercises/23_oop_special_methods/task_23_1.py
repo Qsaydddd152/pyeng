@@ -43,3 +43,32 @@ In [6]: ip1 = IPAddress('10.1.1.1/240')
 ValueError: Incorrect mask
 
 """
+
+# -*- coding: utf-8 -*-
+
+
+import ipaddress  # подключаем модуль ipaddress
+
+
+class IPAddress:  # создаем класс IPAddress
+    def __init__(self, ipaddress):  # объявляем функцию __init__
+        ip, mask = ipaddress.split("/")  # выполняем эту строку
+        self._check_ip(ip)  # вызываем self._check_ip
+        self._check_mask(mask)  # вызываем self._check_mask
+        self.ip, self.mask = ip, int(mask)  # выполняем эту строку
+
+    def _check_ip(self, ip):  # объявляем функцию _check_ip
+        octets = ip.split(".")  # вызываем ip.split и сохраняем результат в octets
+        correct_octets = [  # создаем список correct_octets
+            octet for octet in octets if octet.isdigit() and 0 <= int(octet) <= 255  # выполняем эту строку
+        ]  # выполняем эту строку
+        if len(octets) == 4 and len(correct_octets) == 4:  # проверяем условие
+            return True  # возвращаем результат
+        else:  # иначе выполняем эту ветку
+            raise ValueError("Incorrect IPv4 address")  # выбрасываем исключение
+
+    def _check_mask(self, mask):  # объявляем функцию _check_mask
+        if mask.isdigit() and 8 <= int(mask) <= 32:  # проверяем условие
+            return True  # возвращаем результат
+        else:  # иначе выполняем эту ветку
+            raise ValueError("Incorrect mask")  # выбрасываем исключение

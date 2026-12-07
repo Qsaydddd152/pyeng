@@ -41,18 +41,40 @@ C-3PO,c3po@gmail.com,16/12/2019 17:24
 
 """
 
-import datetime
+# -*- coding: utf-8 -*-
+
+import csv  # подключаем модуль csv
+import datetime  # подключаем модуль datetime
 
 
-def convert_str_to_datetime(datetime_str):
+def convert_str_to_datetime(datetime_str):  # объявляем функцию convert_str_to_datetime
     """
-    Конвертирует строку с датой в формате 11/10/2019 14:05 в объект datetime.
+    Converts a date string formatted as 11/10/2019 14:05 to a datetime object.
     """
-    return datetime.datetime.strptime(datetime_str, "%d/%m/%Y %H:%M")
+    return datetime.datetime.strptime(datetime_str, "%d/%m/%Y %H:%M")  # возвращаем результат
 
 
-def convert_datetime_to_str(datetime_obj):
+def convert_datetime_to_str(datetime_obj):  # объявляем функцию convert_datetime_to_str
     """
-    Конвертирует строку с датой в формате 11/10/2019 14:05 в объект datetime.
+    Converts a datetime object to a date string in the format 11/10/2019 14:05.
     """
-    return datetime.datetime.strftime(datetime_obj, "%d/%m/%Y %H:%M")
+    return datetime.datetime.strftime(datetime_obj, "%d/%m/%Y %H:%M")  # возвращаем результат
+
+
+def write_last_log_to_csv(source_log, output):  # объявляем функцию write_last_log_to_csv
+    with open(source_log) as f:  # открываем файл
+        data = list(csv.reader(f))  # вызываем list и сохраняем результат в data
+        header = data[0]  # сохраняем значение в header
+    result = {}  # создаем словарь result
+    sorted_by_date = sorted(data[1:], key=lambda x: convert_str_to_datetime(x[2]))  # вызываем sorted и сохраняем результат в sorted_by_date
+    for name, email, date in sorted_by_date:  # перебираем элементы
+        result[email] = (name, email, date)  # создаем кортеж result
+    with open(output, "w", newline="") as dest:  # открываем файл
+        writer = csv.writer(dest)  # вызываем csv.writer и сохраняем результат в writer
+        writer.writerow(header)  # вызываем writer.writerow
+        for row in result.values():  # перебираем элементы
+            writer.writerow(row)  # вызываем writer.writerow
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    write_last_log_to_csv("mail_log.csv", "example_result.csv")  # вызываем write_last_log_to_csv

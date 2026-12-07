@@ -48,5 +48,31 @@ Out[16]: 'config term\nEnter configuration commands, one per line.  End with CNT
 
 """
 
-commands = ["logging 10.255.255.1", "logging buffered 20010", "no logging console"]
-command = "sh ip int br"
+# -*- coding: utf-8 -*-
+
+import yaml  # подключаем модуль yaml
+from task_18_1 import send_show_command  # импортируем нужные имена из модуля task_18_1
+from task_18_2 import send_config_commands  # импортируем нужные имена из модуля task_18_2
+
+
+commands = ["logging 10.255.255.1", "logging buffered 20010", "no logging console"]  # создаем список commands
+command = "sh ip int br"  # формируем строку и сохраняем в command
+
+
+def send_commands(device, *, config=None, show=None):  # объявляем функцию send_commands
+    if show and config:  # проверяем условие
+        raise ValueError("Only one of the show/config arguments can be passed")  # выбрасываем исключение
+    elif show:  # проверяем дополнительное условие
+        return send_show_command(device, show)  # возвращаем результат
+    elif config:  # проверяем дополнительное условие
+        return send_config_commands(device, config)  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    commands = ["logging 10.255.255.1", "logging buffered 20010", "no logging console"]  # создаем список commands
+    command = "sh ip int br"  # формируем строку и сохраняем в command
+    with open("devices.yaml") as f:  # открываем файл
+        devices = yaml.safe_load(f)  # вызываем yaml.safe_load и сохраняем результат в devices
+    r1 = devices[0]  # сохраняем значение в r1
+    print(send_commands(r1, config=commands))  # выводим результат
+    print(send_commands(r1, show=command))  # выводим результат

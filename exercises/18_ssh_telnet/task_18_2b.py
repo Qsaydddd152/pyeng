@@ -93,8 +93,45 @@ R1(config)#a
 % Ambiguous command:  "a"
 """
 
-# списки команд с ошибками и без:
-commands_with_errors = ["logging 0255.255.1", "logging", "a"]
-correct_commands = ["logging buffered 20010", "ip http server"]
+# -*- coding: utf-8 -*-
 
-commands = commands_with_errors + correct_commands
+import re  # подключаем модуль re
+from netmiko import ConnectHandler  # импортируем нужные имена из модуля netmiko
+import yaml  # подключаем модуль yaml
+
+commands_with_errors = ["logging 0255.255.1", "logging", "i"]  # создаем список commands_with_errors
+correct_commands = ["logging buffered 20010", "ip http server"]  # создаем список correct_commands
+commands = commands_with_errors + correct_commands  # сохраняем значение в commands
+
+
+def send_config_commands(device, config_commands, log=True):  # объявляем функцию send_config_commands
+    good_commands = {}  # создаем словарь good_commands
+    bad_commands = {}  # создаем словарь bad_commands
+    error_message = 'The "{}" command was executed with the error "{}" on the device {}'  # формируем строку и сохраняем в error_message
+    regex = "% (?P<errmsg>.+)"  # формируем строку и сохраняем в regex
+
+    if log:  # проверяем условие
+        print("Connecting to {}...".format(device["host"]))  # выводим результат
+    with ConnectHandler(**device) as ssh:  # используем контекстный менеджер
+        ssh.enable()  # вызываем ssh.enable
+        for command in config_commands:  # перебираем элементы
+            result = ssh.send_config_set(command, exit_config_mode=False)  # вызываем ssh.send_config_set и сохраняем результат в result
+            error_in_result = re.search(regex, result)  # вызываем re.search и сохраняем результат в error_in_result
+            if error_in_result:  # проверяем условие
+                print(  # выводим результат
+                    error_message.format(  # вызываем error_message.format
+                        command, error_in_result.group("errmsg"), ssh.host  # выполняем эту строку
+                    )  # выполняем эту строку
+                )  # выполняем эту строку
+                bad_commands[command] = result  # сохраняем значение в bad_commands
+            else:  # иначе выполняем эту ветку
+                good_commands[command] = result  # сохраняем значение в good_commands
+        ssh.exit_config_mode()  # вызываем ssh.exit_config_mode
+    return good_commands, bad_commands  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    with open("devices.yaml") as f:  # открываем файл
+        devices = yaml.safe_load(f)  # вызываем yaml.safe_load и сохраняем результат в devices
+    for dev in devices:  # перебираем элементы
+        print(send_config_commands(dev, commands))  # выводим результат

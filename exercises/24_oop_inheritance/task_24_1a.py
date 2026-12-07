@@ -27,4 +27,21 @@ Out[4]: 'Interface                  IP-Address      OK? Method Status           
 
 """
 
-device_params = {"device_type": "cisco_ios", "host": "192.168.100.1"}
+# -*- coding: utf-8 -*-
+
+
+from base_connect_class import BaseSSH  # импортируем нужные имена из модуля base_connect_class
+
+
+class CiscoSSH(BaseSSH):  # создаем класс CiscoSSH
+    def __init__(self, **device_params):  # объявляем функцию __init__
+        params = {  # создаем словарь params
+            "username": "Enter username: ",  # передаем очередной элемент
+            "password": "Enter password: ",  # передаем очередной элемент
+            "secret": "Enter enable password: ",  # передаем очередной элемент
+        }  # выполняем эту строку
+        for param in params:  # перебираем элементы
+            if not param in device_params:  # проверяем условие
+                device_params[param] = input(params[param])  # запрашиваем данные у пользователя и сохраняем в device_params
+        super().__init__(**device_params)  # вызываем super
+        self.ssh.enable()  # вызываем self.ssh.enable

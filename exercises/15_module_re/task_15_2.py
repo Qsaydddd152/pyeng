@@ -21,3 +21,14 @@
 Проверить работу функции на примере файла sh_ip_int_br.txt.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def parse_sh_ip_int_br(textfile):  # объявляем функцию parse_sh_ip_int_br
+    regex = r"(\S+) +(\S+) +\w+ \w+ +(administratively down|up|down) +(up|down)"  # сохраняем значение в regex
+    with open(textfile) as f:  # открываем файл
+        result = [m.groups() for m in re.finditer(regex, f.read())]  # создаем список result
+    return result  # возвращаем результат

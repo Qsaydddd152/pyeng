@@ -49,10 +49,47 @@ O        10.30.0.0/24 [110/20] via 192.168.100.1, 07:12:03, Ethernet0/0
 Проверить работу функции на устройствах из файла devices.yaml и словаре commands
 """
 
-# Этот словарь нужен только для проверки работа кода, в нем можно менять IP-адреса
-# тест берет адреса из файла devices.yaml
-commands = {
-    "192.168.100.3": ["sh ip int br", "sh ip route | ex -"],
-    "192.168.100.1": ["sh ip int br", "sh int desc"],
-    "192.168.100.2": ["sh int desc"],
-}
+# -*- coding: utf-8 -*-
+
+from itertools import repeat  # импортируем нужные имена из модуля itertools
+from concurrent.futures import ThreadPoolExecutor, as_completed  # импортируем нужные имена из модуля concurrent.futures
+
+from netmiko import ConnectHandler, NetMikoTimeoutException  # импортируем нужные имена из модуля netmiko
+import yaml  # подключаем модуль yaml
+
+
+commands = {  # создаем словарь commands
+    "192.168.100.1": ["sh ip int br", "sh arp"],  # передаем очередной элемент
+    "192.168.100.2": ["sh arp"],  # передаем очередной элемент
+    "192.168.100.3": ["sh ip int br", "sh ip route | ex -"],  # передаем очередной элемент
+}  # выполняем эту строку
+
+
+def send_show_command(device, commands):  # объявляем функцию send_show_command
+    output = ""  # формируем строку и сохраняем в output
+    with ConnectHandler(**device) as ssh:  # используем контекстный менеджер
+        ssh.enable()  # вызываем ssh.enable
+        for command in commands:  # перебираем элементы
+            result = ssh.send_command(command)  # вызываем ssh.send_command и сохраняем результат в result
+            prompt = ssh.find_prompt()  # вызываем ssh.find_prompt и сохраняем результат в prompt
+            output += f"{prompt}{command}\n{result}\n"  # добавляем значение к output
+    return output  # возвращаем результат
+
+
+def send_command_to_devices(devices, commands_dict, filename, limit=3):  # объявляем функцию send_command_to_devices
+    with ThreadPoolExecutor(max_workers=limit) as executor:  # используем контекстный менеджер
+        futures = []  # создаем список futures
+        for device in devices:  # перебираем элементы
+            ip = device["host"]  # сохраняем значение в ip
+            command = commands_dict[ip]  # сохраняем значение в command
+            futures.append(executor.submit(send_show_command, device, command))  # добавляем элемент в список futures
+        with open(filename, "w") as f:  # открываем файл
+            for future in as_completed(futures):  # перебираем элементы
+                f.write(future.result())  # вызываем f.write
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    command = "sh ip int br"  # формируем строку и сохраняем в command
+    with open("devices.yaml") as f:  # открываем файл
+        devices = yaml.safe_load(f)  # вызываем yaml.safe_load и сохраняем результат в devices
+    send_command_to_devices(devices, commands, "result.txt")  # вызываем send_command_to_devices

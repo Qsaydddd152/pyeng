@@ -34,9 +34,37 @@ ErrorInCommand: При выполнении команды "sh ip br" на ус�
 
 """
 
+# -*- coding: utf-8 -*-
 
-class ErrorInCommand(Exception):
+
+from netmiko.cisco.cisco_ios import CiscoIosSSH  # импортируем нужные имена из модуля netmiko.cisco.cisco_ios
+import re  # подключаем модуль re
+
+
+class ErrorInCommand(Exception):  # создаем класс ErrorInCommand
     """
-    Исключение генерируется, если при выполнении команды на оборудовании,
-    возникла ошибка.
+    An exception is raised if an error occurs while executing
+    a command on the device.
     """
+
+
+class MyNetmiko(CiscoIosSSH):  # создаем класс MyNetmiko
+    def __init__(self, **device_params):  # объявляем функцию __init__
+        super().__init__(**device_params)  # вызываем super
+        self.enable()  # вызываем self.enable
+
+    def _check_error_in_command(self, command, result):  # объявляем функцию _check_error_in_command
+        regex = "% (?P<err>.+)"  # формируем строку и сохраняем в regex
+        message = 'The "{cmd}" command was executed with the error "{error}" on the device {device}'  # формируем строку и сохраняем в message
+        error_in_cmd = re.search(regex, result)  # вызываем re.search и сохраняем результат в error_in_cmd
+        if error_in_cmd:  # проверяем условие
+            raise ErrorInCommand(  # выбрасываем исключение
+                message.format(  # вызываем message.format
+                    cmd=command, device=self.host, error=error_in_cmd.group("err")  # сохраняем значение в cmd
+                )  # выполняем эту строку
+            )  # выполняем эту строку
+
+    def send_command(self, command, *args, **kwargs):  # объявляем функцию send_command
+        command_output = super().send_command(command, *args, **kwargs)  # вызываем super и сохраняем результат в command_output
+        self._check_error_in_command(command, command_output)  # вызываем self._check_error_in_command
+        return command_output  # возвращаем результат

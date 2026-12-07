@@ -21,10 +21,10 @@
 
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta  # импортируем нужные имена из модуля datetime
 
-now = datetime.today().replace(microsecond=0)
-week_ago = now - timedelta(days=7)
+now = datetime.today().replace(microsecond=0)  # вызываем datetime.today и сохраняем результат в now
+week_ago = now - timedelta(days=7)  # сохраняем значение в week_ago
 
 # print(now)
 # print(week_ago)

@@ -26,3 +26,25 @@ description Connected to SW1 port Eth 0/1
 
 Проверить работу функции на файле sh_cdp_n_sw1.txt.
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def generate_description_from_cdp(sh_cdp_filename):  # объявляем функцию generate_description_from_cdp
+    regex = re.compile(  # вызываем re.compile и сохраняем результат в regex
+        r"(?P<r_dev>\w+)  +(?P<l_intf>\S+ \S+)"  # выполняем эту строку
+        r"  +\d+  +[\w ]+  +\S+ +(?P<r_intf>\S+ \S+)"  # выполняем эту строку
+    )  # выполняем эту строку
+    description = "description Connected to {} port {}"  # формируем строку и сохраняем в description
+    intf_desc_map = {}  # создаем словарь intf_desc_map
+    with open(sh_cdp_filename) as f:  # открываем файл
+        for match in regex.finditer(f.read()):  # перебираем элементы
+            r_dev, l_intf, r_intf = match.group("r_dev", "l_intf", "r_intf")  # выполняем эту строку
+            intf_desc_map[l_intf] = description.format(r_dev, r_intf)  # вызываем description.format и сохраняем результат в intf_desc_map
+    return intf_desc_map  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    print(generate_description_from_cdp("sh_cdp_n_sw1.txt"))  # выводим результат

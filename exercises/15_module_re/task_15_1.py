@@ -23,3 +23,29 @@
 а не ввод пользователя.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def get_ip_from_cfg(config):  # объявляем функцию get_ip_from_cfg
+    regex = r"ip address (\S+) (\S+)"  # сохраняем значение в regex
+    with open(config) as f:  # открываем файл
+        result = [m.groups() for m in re.finditer(regex, f.read())]  # создаем список result
+    return result  # возвращаем результат
+
+
+def get_ip_from_cfg(config):  # объявляем функцию get_ip_from_cfg
+    regex = r"ip address (\S+) (\S+)"  # сохраняем значение в regex
+    result = []  # создаем список result
+    with open(config) as f:  # открываем файл
+        for line in f:  # перебираем элементы
+            m = re.search(regex, line)  # вызываем re.search и сохраняем результат в m
+            if m:  # проверяем условие
+                result.append(m.groups())  # добавляем элемент в список result
+    return result  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    print(get_ip_from_cfg("config_r1.txt"))  # выводим результат

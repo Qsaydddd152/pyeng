@@ -35,6 +35,7 @@ R6           Fa 0/2          143           R S I           2811       Fa 0/0
 """
 
 
+# Функция разбирает вывод show cdp neighbors в словарь соединений
 def parse_cdp_neighbors(command_output):
     """
     Тут мы передаем вывод команды одной строкой потому что именно в таком виде будет
@@ -44,21 +45,34 @@ def parse_cdp_neighbors(command_output):
     Плюс учимся работать с таким выводом.
     """
 
+    # Создаем пустой словарь для соединений
     result = {}
+    # Определяем имя локального устройства по строке с приглашением
     local_device = command_output.split(">")[0].strip()
 
+    # Перебираем строки вывода команды
     for line in command_output.splitlines():
+        # Разбиваем строку на отдельные поля
         parts = line.split()
+        # Проверяем, что строка похожа на строку соседа CDP
         if len(parts) >= 6 and parts[1] in ("Eth", "Fa", "Gi", "Te"):
+            # Собираем имя локального интерфейса без пробела
             local_intf = parts[1] + parts[2]
+            # Собираем имя удаленного интерфейса без пробела
             remote_intf = parts[-2] + parts[-1]
+            # Записываем соединение в словарь
             result[(local_device, local_intf)] = (parts[0], remote_intf)
 
+    # Возвращаем словарь соединений
     return result
 
 
+# Демонстрация работы функции при запуске файла напрямую
 if __name__ == "__main__":
+    # Импортируем pprint для удобного вывода словаря
     from pprint import pprint
 
+    # Открываем файл с выводом команды show cdp neighbors
     with open("sh_cdp_n_sw1.txt") as f:
+        # Выводим разобранные соединения
         pprint(parse_cdp_neighbors(f.read()), width=100)

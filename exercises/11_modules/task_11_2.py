@@ -28,6 +28,8 @@ Cгенерировать топологию, которая соответст�
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 
 """
+
+# Список файлов с выводом команды show cdp neighbors
 infiles = [
     "sh_cdp_n_sw1.txt",
     "sh_cdp_n_r1.txt",
@@ -37,18 +39,28 @@ infiles = [
 
 # ===== Решение =====
 
+# Импортируем функцию разбора вывода CDP из задания 11.1
 from task_11_1 import parse_cdp_neighbors
 
 
+# Функция объединяет соединения из нескольких файлов в одну топологию
 def create_network_map(filenames):
+    # Создаем пустой словарь для общей топологии
     network_map = {}
+    # Перебираем имена файлов
     for filename in filenames:
+        # Открываем очередной файл с выводом команды
         with open(filename) as f:
+            # Добавляем разобранные соединения в общий словарь
             network_map.update(parse_cdp_neighbors(f.read()))
+    # Возвращаем общую топологию
     return network_map
 
 
+# Демонстрация работы функции при запуске файла напрямую
 if __name__ == "__main__":
+    # Импортируем pprint для удобного вывода словаря
     from pprint import pprint
 
+    # Выводим топологию, собранную из всех файлов
     pprint(create_network_map(infiles), width=100)

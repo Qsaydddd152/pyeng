@@ -20,30 +20,30 @@
 
 # ===== Решение =====
 
-ip = input("Введите IP-адрес в формате 10.0.1.1: ")
-octets = ip.split(".")
+ip = input("Введите IP-адрес в формате 10.0.1.1: ")  # запрашиваем данные у пользователя и сохраняем в ip
+octets = ip.split(".")  # вызываем ip.split и сохраняем результат в octets
 
-correct_ip = True
-if len(octets) != 4:
-    correct_ip = False
-else:
-    for octet in octets:
-        if not octet.isdigit():
-            correct_ip = False
-        elif not 0 <= int(octet) <= 255:
-            correct_ip = False
+correct_ip = True  # сохраняем значение в correct_ip
+if len(octets) != 4:  # проверяем условие
+    correct_ip = False  # сохраняем значение в correct_ip
+else:  # иначе выполняем эту ветку
+    for octet in octets:  # перебираем элементы
+        if not octet.isdigit():  # проверяем условие
+            correct_ip = False  # сохраняем значение в correct_ip
+        elif not 0 <= int(octet) <= 255:  # проверяем дополнительное условие
+            correct_ip = False  # сохраняем значение в correct_ip
 
-if not correct_ip:
-    print("Неправильный IP-адрес")
-else:
-    first_octet = int(octets[0])
-    if ip == "255.255.255.255":
-        print("local broadcast")
-    elif ip == "0.0.0.0":
-        print("unassigned")
-    elif 1 <= first_octet <= 223:
-        print("unicast")
-    elif 224 <= first_octet <= 239:
-        print("multicast")
-    else:
-        print("unused")
+if not correct_ip:  # проверяем условие
+    print("Неправильный IP-адрес")  # выводим результат
+else:  # иначе выполняем эту ветку
+    first_octet = int(octets[0])  # вызываем int и сохраняем результат в first_octet
+    if ip == "255.255.255.255":  # проверяем условие
+        print("local broadcast")  # выводим результат
+    elif ip == "0.0.0.0":  # проверяем дополнительное условие
+        print("unassigned")  # выводим результат
+    elif 1 <= first_octet <= 223:  # проверяем дополнительное условие
+        print("unicast")  # выводим результат
+    elif 224 <= first_octet <= 239:  # проверяем дополнительное условие
+        print("multicast")  # выводим результат
+    else:  # иначе выполняем эту ветку
+        print("unused")  # выводим результат

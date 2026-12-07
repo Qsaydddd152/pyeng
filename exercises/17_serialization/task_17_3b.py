@@ -43,3 +43,29 @@
 > pip install graphviz
 
 """
+
+# -*- coding: utf-8 -*-
+
+import yaml  # подключаем модуль yaml
+from draw_network_graph import draw_topology  # импортируем нужные имена из модуля draw_network_graph
+
+
+def transform_topology(topology_filename):  # объявляем функцию transform_topology
+    with open(topology_filename) as f:  # открываем файл
+        raw_topology = yaml.safe_load(f)  # вызываем yaml.safe_load и сохраняем результат в raw_topology
+
+    formatted_topology = {}  # создаем словарь formatted_topology
+    for l_device, peer in raw_topology.items():  # перебираем элементы
+        for l_int, remote in peer.items():  # перебираем элементы
+            r_device, r_int = list(remote.items())[0]  # выполняем эту строку
+            if not (r_device, r_int) in formatted_topology:  # проверяем условие
+                formatted_topology[(l_device, l_int)] = (r_device, r_int)  # создаем кортеж formatted_topology
+    return formatted_topology  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    formatted_topology = transform_topology("topology.yaml")  # вызываем transform_topology и сохраняем результат в formatted_topology
+    try:  # пробуем отрисовать схему
+        draw_topology(formatted_topology)  # вызываем draw_topology
+    except Exception as err:  # обрабатываем ошибку отрисовки
+        print("Не удалось отрисовать схему:", err)  # выводим сообщение об ошибке

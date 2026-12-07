@@ -14,7 +14,7 @@
 проверять результат.
 """
 
-mac = "AAAA:BBBB:CCCC"
+mac = "AAAA:BBBB:CCCC"  # исходный MAC-адрес в формате с двоеточиями
 
-mac = mac.replace(":", ".")
-print(mac)
+mac = mac.replace(":", ".")  # меняем двоеточия на точки
+print(mac)  # выводим MAC-адрес в новом формате

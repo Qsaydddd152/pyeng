@@ -15,8 +15,8 @@
 проверять результат.
 """
 
-mac = "AAAA:BBBB:CCCC"
+mac = "AAAA:BBBB:CCCC"  # исходный MAC-адрес
 
-mac_digits = mac.replace(":", "")
-result = "".join(format(int(char, 16), "04b") for char in mac_digits)
-print(result)
+mac_digits = mac.replace(":", "")  # убираем двоеточия, оставляем только шестнадцатеричные цифры
+result = "".join(format(int(char, 16), "04b") for char in mac_digits)  # каждую цифру переводим в 4 бита и склеиваем
+print(result)  # выводим двоичную строку

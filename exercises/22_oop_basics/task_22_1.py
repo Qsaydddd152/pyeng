@@ -33,14 +33,28 @@ Out[3]:
 
 """
 
-topology_example = {
-    ("R1", "Eth0/0"): ("SW1", "Eth0/1"),
-    ("R2", "Eth0/0"): ("SW1", "Eth0/2"),
-    ("R2", "Eth0/1"): ("SW2", "Eth0/11"),
-    ("R3", "Eth0/0"): ("SW1", "Eth0/3"),
-    ("R3", "Eth0/1"): ("R4", "Eth0/0"),
-    ("R3", "Eth0/2"): ("R5", "Eth0/0"),
-    ("SW1", "Eth0/1"): ("R1", "Eth0/0"),
-    ("SW1", "Eth0/2"): ("R2", "Eth0/0"),
-    ("SW1", "Eth0/3"): ("R3", "Eth0/0"),
-}
+# -*- coding: utf-8 -*-
+
+
+class Topology:  # создаем класс Topology
+    def __init__(self, topology_dict):  # объявляем функцию __init__
+        self.topology = {}  # создаем словарь и сохраняем в атрибут self.topology
+        for local, remote in topology_dict.items():  # перебираем элементы
+            if not self.topology.get(remote) == local:  # проверяем условие
+                self.topology[local] = remote  # выполняем эту строку
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    topology_example = {  # создаем словарь с примером топологии
+        ("R1", "Eth0/0"): ("SW1", "Eth0/1"),  # задаем линк R1 - SW1
+        ("R2", "Eth0/0"): ("SW1", "Eth0/2"),  # задаем линк R2 - SW1
+        ("R2", "Eth0/1"): ("SW2", "Eth0/11"),  # задаем линк R2 - SW2
+        ("R3", "Eth0/0"): ("SW1", "Eth0/3"),  # задаем линк R3 - SW1
+        ("R3", "Eth0/1"): ("R4", "Eth0/0"),  # задаем линк R3 - R4
+        ("R3", "Eth0/2"): ("R5", "Eth0/0"),  # задаем линк R3 - R5
+        ("SW1", "Eth0/1"): ("R1", "Eth0/0"),  # задаем обратный линк SW1 - R1
+        ("SW1", "Eth0/2"): ("R2", "Eth0/0"),  # задаем обратный линк SW1 - R2
+        ("SW1", "Eth0/3"): ("R3", "Eth0/0"),  # задаем обратный линк SW1 - R3
+    }
+    top = Topology(topology_example)  # вызываем Topology и сохраняем результат в top
+    print(top.topology)  # выводим результат

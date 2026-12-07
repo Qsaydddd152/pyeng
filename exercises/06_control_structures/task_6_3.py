@@ -52,27 +52,27 @@ interface FastEthernet0/7
 а access закомментировать.
 """
 
-access_template = [
-    "switchport mode access",
-    "switchport access vlan",
-    "spanning-tree portfast",
-    "spanning-tree bpduguard enable",
-]
+access_template = [  # создаем список access_template
+    "switchport mode access",  # передаем очередной элемент
+    "switchport access vlan",  # передаем очередной элемент
+    "spanning-tree portfast",  # передаем очередной элемент
+    "spanning-tree bpduguard enable",  # передаем очередной элемент
+]  # выполняем эту строку
 
-trunk_template = [
-    "switchport trunk encapsulation dot1q",
-    "switchport mode trunk",
-    "switchport trunk allowed vlan",
-]
+trunk_template = [  # создаем список trunk_template
+    "switchport trunk encapsulation dot1q",  # передаем очередной элемент
+    "switchport mode trunk",  # передаем очередной элемент
+    "switchport trunk allowed vlan",  # передаем очередной элемент
+]  # выполняем эту строку
 
-access = {"0/12": "10", "0/14": "11", "0/16": "17", "0/17": "150"}
-trunk = {
-    "0/1": ["add", "10", "20"],
-    "0/2": ["only", "11", "30"],
-    "0/4": ["del", "17"],
-    "0/5": ["add", "10", "21"],
-    "0/7": ["only", "30"],
-}
+access = {"0/12": "10", "0/14": "11", "0/16": "17", "0/17": "150"}  # создаем словарь access
+trunk = {  # создаем словарь trunk
+    "0/1": ["add", "10", "20"],  # передаем очередной элемент
+    "0/2": ["only", "11", "30"],  # передаем очередной элемент
+    "0/4": ["del", "17"],  # передаем очередной элемент
+    "0/5": ["add", "10", "21"],  # передаем очередной элемент
+    "0/7": ["only", "30"],  # передаем очередной элемент
+}  # выполняем эту строку
 
 # for intf, vlan in access.items():
 #     print("interface FastEthernet" + intf)
@@ -85,15 +85,15 @@ trunk = {
 
 # ===== Решение =====
 
-for intf, vlan in trunk.items():
-    print("interface FastEthernet" + intf)
-    for command in trunk_template:
-        if command.endswith("allowed vlan"):
-            if vlan[0] == "add":
-                print(f" {command} add {','.join(vlan[1:])}")
-            elif vlan[0] == "del":
-                print(f" {command} remove {','.join(vlan[1:])}")
-            else:
-                print(f" {command} {','.join(vlan[1:])}")
-        else:
-            print(f" {command}")
+for intf, vlan in trunk.items():  # перебираем элементы
+    print("interface FastEthernet" + intf)  # выводим результат
+    for command in trunk_template:  # перебираем элементы
+        if command.endswith("allowed vlan"):  # проверяем условие
+            if vlan[0] == "add":  # проверяем условие
+                print(f" {command} add {','.join(vlan[1:])}")  # выводим результат
+            elif vlan[0] == "del":  # проверяем дополнительное условие
+                print(f" {command} remove {','.join(vlan[1:])}")  # выводим результат
+            else:  # иначе выполняем эту ветку
+                print(f" {command} {','.join(vlan[1:])}")  # выводим результат
+        else:  # иначе выполняем эту ветку
+            print(f" {command}")  # выводим результат

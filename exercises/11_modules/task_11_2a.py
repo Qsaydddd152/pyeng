@@ -74,6 +74,7 @@
 
 """
 
+# Список файлов с выводом команды show cdp neighbors
 infiles = [
     "sh_cdp_n_sw1.txt",
     "sh_cdp_n_r1.txt",
@@ -81,24 +82,55 @@ infiles = [
     "sh_cdp_n_r3.txt",
 ]
 
+# Импортируем функцию объединения топологии из задания 11.2
 from task_11_2 import create_network_map
 
 
+# Функция убирает дублирующиеся соединения из топологии
 def unique_network_map(topology_dict):
+    # Создаем пустой словарь для уникальных соединений
     result = {}
+    # Создаем множество уже добавленных соединений
     seen_links = set()
 
+    # Перебираем все соединения исходной топологии
     for key, value in topology_dict.items():
+        # Создаем неупорядоченную пару из двух концов соединения
         link = frozenset((key, value))
+        # Проверяем, что такое соединение еще не добавлено
         if link not in seen_links:
+            # Запоминаем соединение как уже добавленное
             seen_links.add(link)
+            # Добавляем соединение в результат
             result[key] = value
 
+    # Возвращаем словарь без дублей
     return result
 
 
+# Формируем общую топологию из всех файлов CDP
 topology = create_network_map(infiles)
 
-from pprint import pprint
 
-pprint(unique_network_map(topology), width=100)
+# Демонстрация работы функции при запуске файла напрямую
+if __name__ == "__main__":
+    # Импортируем pprint для удобного вывода словаря
+    from pprint import pprint
+
+    # Получаем топологию без дублирующихся соединений
+    unique_topology = unique_network_map(topology)
+    # Выводим уникальную топологию
+    pprint(unique_topology, width=100)
+
+    # Пробуем импортировать функцию сохранения схемы в PNG
+    try:
+        # Импортируем функцию из вспомогательного модуля
+        from topology_image import save_topology_png
+    # Если модуль или Pillow недоступны
+    except ImportError:
+        # Отключаем сохранение схемы
+        save_topology_png = None
+    # Проверяем, что функция сохранения доступна
+    if save_topology_png:
+        # Сохраняем схему топологии в папку img
+        save_topology_png(unique_topology, "img/topology.png")

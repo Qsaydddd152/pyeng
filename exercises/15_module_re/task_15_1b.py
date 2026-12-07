@@ -28,3 +28,45 @@ IP-адреса, диапазоны адресов и так далее, так 
 а не ввод пользователя.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import re  # подключаем модуль re
+
+
+def get_ip_from_cfg(filename):  # объявляем функцию get_ip_from_cfg
+    result = {}  # создаем словарь result
+    regex = (  # создаем кортеж regex
+        r"^interface (?P<intf>\S+)"  # выполняем эту строку
+        r"|address (?P<ip>\S+) (?P<mask>\S+)"  # выполняем эту строку
+    )  # выполняем эту строку
+
+    with open(filename) as f:  # открываем файл
+        for line in f:  # перебираем элементы
+            match = re.search(regex, line)  # вызываем re.search и сохраняем результат в match
+            if match:  # проверяем условие
+                if match.lastgroup == "intf":  # проверяем условие
+                    intf = match.group(match.lastgroup)  # вызываем match.group и сохраняем результат в intf
+                elif match.lastgroup == "mask":  # проверяем дополнительное условие
+                    result.setdefault(intf, [])  # вызываем result.setdefault
+                    result[intf].append(match.group("ip", "mask"))  # выполняем эту строку
+    return result  # возвращаем результат
+
+
+# second version
+
+def get_ip_from_cfg(filename):  # объявляем функцию get_ip_from_cfg
+    result = {}  # создаем словарь result
+    with open(filename) as f:  # открываем файл
+        # first we select pieces of the configuration
+        match = re.finditer(  # вызываем re.finditer и сохраняем результат в match
+            "interface (\S+)\n"  # выполняем эту строку
+            "(?: .*\n)*"  # выполняем эту строку
+            " ip address \S+ \S+\n"  # выполняем эту строку
+            "( ip address \S+ \S+ secondary\n)*",  # передаем очередной элемент
+            f.read(),  # вызываем f.read
+        )  # выполняем эту строку
+        # then in these parts we find all the IP addresses
+        for m in match:  # перебираем элементы
+            result[m.group(1)] = re.findall("ip address (\S+) (\S+)", m.group())  # вызываем re.findall и сохраняем результат в result
+    return result  # возвращаем результат

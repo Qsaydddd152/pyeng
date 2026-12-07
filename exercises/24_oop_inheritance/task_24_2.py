@@ -22,13 +22,14 @@ In [4]: r1.send_command('sh ip int br')
 Out[4]: 'Interface                  IP-Address      OK? Method Status                Protocol\nEthernet0/0                192.168.100.1   YES NVRAM  up                    up      \nEthernet0/1                192.168.200.1   YES NVRAM  up                    up      \nEthernet0/2                190.16.200.1    YES NVRAM  up                    up      \nEthernet0/3                192.168.230.1   YES NVRAM  up                    up      \nEthernet0/3.100            10.100.0.1      YES NVRAM  up                    up      \nEthernet0/3.200            10.200.0.1      YES NVRAM  up                    up      \nEthernet0/3.300            10.30.0.1       YES NVRAM  up                    up      '
 
 """
-from netmiko.cisco.cisco_ios import CiscoIosSSH
+
+# -*- coding: utf-8 -*-
 
 
-device_params = {
-    "device_type": "cisco_ios",
-    "ip": "192.168.100.1",
-    "username": "cisco",
-    "password": "cisco",
-    "secret": "cisco",
-}
+from netmiko.cisco.cisco_ios import CiscoIosSSH  # импортируем нужные имена из модуля netmiko.cisco.cisco_ios
+
+
+class MyNetmiko(CiscoIosSSH):  # создаем класс MyNetmiko
+    def __init__(self, **device_params):  # объявляем функцию __init__
+        super().__init__(**device_params)  # вызываем super
+        self.enable()  # вызываем self.enable

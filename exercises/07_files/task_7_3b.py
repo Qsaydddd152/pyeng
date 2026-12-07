@@ -20,15 +20,15 @@ Enter VLAN number: 10
 
 # ===== Решение =====
 
-vlan = input("Enter VLAN number: ")
-mac_table = []
+vlan = input("Enter VLAN number: ")  # запрашиваем данные у пользователя и сохраняем в vlan
+mac_table = []  # создаем список mac_table
 
-with open("CAM_table.txt") as f:
-    for line in f:
-        parts = line.split()
-        if len(parts) == 4 and parts[0].isdigit():
-            mac_table.append([int(parts[0]), parts[1], parts[3]])
+with open("CAM_table.txt") as f:  # открываем файл
+    for line in f:  # перебираем элементы
+        parts = line.split()  # вызываем line.split и сохраняем результат в parts
+        if len(parts) == 4 and parts[0].isdigit():  # проверяем условие
+            mac_table.append([int(parts[0]), parts[1], parts[3]])  # добавляем элемент в список mac_table
 
-for vlan_number, mac_address, port in sorted(mac_table):
-    if vlan_number == int(vlan):
-        print(f"{vlan_number:<9}{mac_address:<18}{port}")
+for vlan_number, mac_address, port in sorted(mac_table):  # перебираем элементы
+    if vlan_number == int(vlan):  # проверяем условие
+        print(f"{vlan_number:<9}{mac_address:<18}{port}")  # выводим результат

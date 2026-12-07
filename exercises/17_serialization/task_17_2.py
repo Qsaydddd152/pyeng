@@ -43,9 +43,38 @@
 Кроме того, создан список заголовков (headers), который должен быть записан в CSV.
 """
 
-import glob
+# -*- coding: utf-8 -*-
 
-sh_version_files = glob.glob("sh_vers*")
-# print(sh_version_files)
+import re  # подключаем модуль re
+import csv  # подключаем модуль csv
+import glob  # подключаем модуль glob
 
-headers = ["hostname", "ios", "image", "uptime"]
+
+def parse_sh_version(sh_ver_output):  # объявляем функцию parse_sh_version
+    regex = (  # создаем кортеж regex
+        "Cisco IOS .*? Version (?P<ios>\S+), .*"  # выполняем эту строку
+        "uptime is (?P<uptime>[\w, ]+)\n.*"  # выполняем эту строку
+        'image file is "(?P<image>\S+)".*'  # выполняем эту строку
+    )  # выполняем эту строку
+    match = re.search(regex, sh_ver_output, re.DOTALL,)  # вызываем re.search и сохраняем результат в match
+    if match:  # проверяем условие
+        return match.group("ios", "image", "uptime")  # возвращаем результат
+
+
+def write_inventory_to_csv(data_filenames, csv_filename):  # объявляем функцию write_inventory_to_csv
+    headers = ["hostname", "ios", "image", "uptime"]  # создаем список headers
+    with open(csv_filename, "w", newline="") as f:  # открываем файл
+        writer = csv.writer(f)  # вызываем csv.writer и сохраняем результат в writer
+        writer.writerow(headers)  # вызываем writer.writerow
+
+        for filename in data_filenames:  # перебираем элементы
+            hostname = re.search("sh_version_(\S+).txt", filename).group(1)  # вызываем re.search и сохраняем результат в hostname
+            with open(filename) as f:  # открываем файл
+                parsed_data = parse_sh_version(f.read())  # вызываем parse_sh_version и сохраняем результат в parsed_data
+                if parsed_data:  # проверяем условие
+                    writer.writerow([hostname] + list(parsed_data))  # вызываем writer.writerow
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    sh_version_files = glob.glob("sh_vers*")  # вызываем glob.glob и сохраняем результат в sh_version_files
+    write_inventory_to_csv(sh_version_files, "routers_inventory.csv")  # вызываем write_inventory_to_csv

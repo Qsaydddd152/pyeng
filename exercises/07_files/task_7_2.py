@@ -42,12 +42,12 @@ interface Ethernet0/3
 
 # ===== Решение =====
 
-import sys
+import sys  # подключаем модуль sys
 
-filename = sys.argv[1]
+filename = sys.argv[1]  # сохраняем значение в filename
 
-with open(filename) as f:
-    for line in f:
-        if line.startswith("!") or not line.strip():
-            continue
-        print(line.rstrip())
+with open(filename) as f:  # открываем файл
+    for line in f:  # перебираем элементы
+        if line.startswith("!") or not line.strip():  # проверяем условие
+            continue  # переходим к следующей итерации
+        print(line.rstrip())  # выводим результат

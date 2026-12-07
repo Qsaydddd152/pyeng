@@ -20,10 +20,10 @@
 проверять результат.
 """
 
-command1 = "switchport trunk allowed vlan 1,2,3,5,8"
-command2 = "switchport trunk allowed vlan 1,3,8,9"
+command1 = "switchport trunk allowed vlan 1,2,3,5,8"  # первая команда со списком VLAN
+command2 = "switchport trunk allowed vlan 1,3,8,9"  # вторая команда со списком VLAN
 
-vlans1 = set(command1.split()[-1].split(","))
-vlans2 = set(command2.split()[-1].split(","))
-result = sorted(vlans1 & vlans2)
-print(result)
+vlans1 = set(command1.split()[-1].split(","))  # множество VLAN из первой команды
+vlans2 = set(command2.split()[-1].split(","))  # множество VLAN из второй команды
+result = sorted(vlans1 & vlans2)  # пересечение множеств, отсортированное по возрастанию
+print(result)  # выводим общие VLAN

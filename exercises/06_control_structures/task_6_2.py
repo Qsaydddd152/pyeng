@@ -15,16 +15,16 @@
 
 # ===== Решение =====
 
-ip = input("Введите IP-адрес в формате 10.0.1.1: ")
-first_octet = int(ip.split(".")[0])
+ip = input("Введите IP-адрес в формате 10.0.1.1: ")  # запрашиваем данные у пользователя и сохраняем в ip
+first_octet = int(ip.split(".")[0])  # вызываем int и сохраняем результат в first_octet
 
-if ip == "255.255.255.255":
-    print("local broadcast")
-elif ip == "0.0.0.0":
-    print("unassigned")
-elif 1 <= first_octet <= 223:
-    print("unicast")
-elif 224 <= first_octet <= 239:
-    print("multicast")
-else:
-    print("unused")
+if ip == "255.255.255.255":  # проверяем условие
+    print("local broadcast")  # выводим результат
+elif ip == "0.0.0.0":  # проверяем дополнительное условие
+    print("unassigned")  # выводим результат
+elif 1 <= first_octet <= 223:  # проверяем дополнительное условие
+    print("unicast")  # выводим результат
+elif 224 <= first_octet <= 239:  # проверяем дополнительное условие
+    print("multicast")  # выводим результат
+else:  # иначе выполняем эту ветку
+    print("unused")  # выводим результат

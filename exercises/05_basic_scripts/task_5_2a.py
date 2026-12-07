@@ -51,22 +51,22 @@ bin_ip = "00001010000000010000000111000011"
 
 """
 
-ip, mask = input("Введите IP-сеть в формате 10.0.1.1/24: ").split("/")
-mask = int(mask)
-octets = ip.split(".")
-ip_bin = "".join(format(int(octet), "08b") for octet in octets)
-network_bin = ip_bin[:mask] + "0" * (32 - mask)
-network_octets = [str(int(network_bin[i:i + 8], 2)) for i in range(0, 32, 8)]
-network_bin_octets = [network_bin[i:i + 8] for i in range(0, 32, 8)]
-mask_bin = "1" * mask + "0" * (32 - mask)
-mask_octets = [str(int(mask_bin[i:i + 8], 2)) for i in range(0, 32, 8)]
-mask_bin_octets = [mask_bin[i:i + 8] for i in range(0, 32, 8)]
+ip, mask = input("Введите IP-сеть в формате 10.0.1.1/24: ").split("/")  # выполняем эту строку
+mask = int(mask)  # вызываем int и сохраняем результат в mask
+octets = ip.split(".")  # вызываем ip.split и сохраняем результат в octets
+ip_bin = "".join(format(int(octet), "08b") for octet in octets)  # формируем строку и сохраняем в ip_bin
+network_bin = ip_bin[:mask] + "0" * (32 - mask)  # сохраняем значение в network_bin
+network_octets = [str(int(network_bin[i:i + 8], 2)) for i in range(0, 32, 8)]  # создаем список network_octets
+network_bin_octets = [network_bin[i:i + 8] for i in range(0, 32, 8)]  # создаем список network_bin_octets
+mask_bin = "1" * mask + "0" * (32 - mask)  # формируем строку и сохраняем в mask_bin
+mask_octets = [str(int(mask_bin[i:i + 8], 2)) for i in range(0, 32, 8)]  # создаем список mask_octets
+mask_bin_octets = [mask_bin[i:i + 8] for i in range(0, 32, 8)]  # создаем список mask_bin_octets
 
-print("Network:")
-print("{:10}{:10}{:10}{:10}".format(*network_octets))
-print("{:10}{:10}{:10}{:10}".format(*network_bin_octets))
-print()
-print("Mask:")
-print(f"/{mask}")
-print("{:10}{:10}{:10}{:10}".format(*mask_octets))
-print("{:10}{:10}{:10}{:10}".format(*mask_bin_octets))
+print("Network:")  # выводим результат
+print("{:10}{:10}{:10}{:10}".format(*network_octets))  # выводим результат
+print("{:10}{:10}{:10}{:10}".format(*network_bin_octets))  # выводим результат
+print()  # выводим результат
+print("Mask:")  # выводим результат
+print(f"/{mask}")  # выводим результат
+print("{:10}{:10}{:10}{:10}".format(*mask_octets))  # выводим результат
+print("{:10}{:10}{:10}{:10}".format(*mask_bin_octets))  # выводим результат

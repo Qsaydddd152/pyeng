@@ -15,7 +15,7 @@
 
 """
 
-nat = "ip nat inside source list ACL interface FastEthernet0/1 overload"
+nat = "ip nat inside source list ACL interface FastEthernet0/1 overload"  # исходная строка конфигурации NAT
 
-nat = nat.replace("FastEthernet", "GigabitEthernet")
-print(nat)
+nat = nat.replace("FastEthernet", "GigabitEthernet")  # заменяем имя интерфейса на GigabitEthernet
+print(nat)  # выводим полученную строку на стандартный поток вывода

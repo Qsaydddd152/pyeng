@@ -12,12 +12,12 @@ MAC-адреса используются в формате XXXX.XXXX.XXXX
 Ограничение: Все задания надо выполнять используя только пройденные темы.
 """
 
-mac = ["aabb:cc80:7000", "aabb:dd80:7340", "aabb:ee80:7000", "aabb:ff80:7000"]
+mac = ["aabb:cc80:7000", "aabb:dd80:7340", "aabb:ee80:7000", "aabb:ff80:7000"]  # создаем список mac
 
 # ===== Решение =====
 
-result = []
-for mac_address in mac:
-    result.append(mac_address.replace(":", "."))
+result = []  # создаем список result
+for mac_address in mac:  # перебираем элементы
+    result.append(mac_address.replace(":", "."))  # добавляем элемент в список result
 
-print(result)
+print(result)  # выводим результат

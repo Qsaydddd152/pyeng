@@ -26,24 +26,42 @@
 
 # ===== Решение =====
 
+# Функция разбирает конфигурацию и возвращает словари access и trunk портов
 def get_int_vlan_map(config_filename):
+    # Создаем словарь для access-портов
     access = {}
+    # Создаем словарь для trunk-портов
     trunk = {}
+    # Здесь храним имя текущего интерфейса
     current = None
 
+    # Открываем конфигурационный файл для чтения
     with open(config_filename) as f:
+        # Перебираем строки файла
         for line in f:
+            # Если строка описывает интерфейс
             if line.startswith("interface"):
+                # Запоминаем имя интерфейса
                 current = line.split()[1]
+            # Если строка задает access VLAN
             elif "switchport access vlan" in line:
+                # Сохраняем номер VLAN для текущего интерфейса
                 access[current] = int(line.split()[-1])
+            # Если строка задает разрешенные VLAN для trunk
             elif "switchport trunk allowed vlan" in line:
+                # Разбиваем список VLAN по запятой
                 vlans = line.split()[-1].split(",")
+                # Сохраняем список чисел VLAN для текущего интерфейса
                 trunk[current] = [int(vlan) for vlan in vlans]
 
+    # Возвращаем кортеж из двух словарей
     return access, trunk
 
 
-from pprint import pprint
+# Демонстрация работы функции при запуске файла напрямую
+if __name__ == "__main__":
+    # Импортируем pprint для удобного вывода словарей
+    from pprint import pprint
 
-pprint(get_int_vlan_map("config_sw1.txt"), width=100)
+    # Выводим результат разбора файла config_sw1.txt
+    pprint(get_int_vlan_map("config_sw1.txt"), width=100)

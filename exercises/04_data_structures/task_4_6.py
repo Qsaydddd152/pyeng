@@ -20,7 +20,8 @@ ospf_route. Значения из строки ospf_route надо получи�
 проверять результат.
 """
 
-ospf_route = "      10.0.24.0/24 [110/41] via 10.0.13.3, 3d18h, FastEthernet0/0"
+ospf_route = "      10.0.24.0/24 [110/41] via 10.0.13.3, 3d18h, FastEthernet0/0"  # исходная строка маршрута OSPF
+# шаблон для вывода информации о маршруте, в {} подставляются значения
 template = """
 Prefix                {}
 AD/Metric             {}
@@ -29,10 +30,10 @@ Last update           {}
 Outbound Interface    {}
 """
 
-parts = ospf_route.split()
-prefix = parts[0]
-ad_metric = parts[1].strip("[]")
-next_hop = parts[3].rstrip(",")
-last_update = parts[4].rstrip(",")
-outbound_interface = parts[5]
-print(template.format(prefix, ad_metric, next_hop, last_update, outbound_interface))
+parts = ospf_route.split()  # разбиваем строку маршрута на части по пробелам
+prefix = parts[0]  # префикс сети
+ad_metric = parts[1].strip("[]")  # административная дистанция и метрика без квадратных скобок
+next_hop = parts[3].rstrip(",")  # адрес следующего узла без запятой
+last_update = parts[4].rstrip(",")  # время последнего обновления без запятой
+outbound_interface = parts[5]  # исходящий интерфейс
+print(template.format(prefix, ad_metric, next_hop, last_update, outbound_interface))  # выводим данные по шаблону

@@ -9,20 +9,15 @@
 При этом метод __init__ должен выглядеть таким образом:
 """
 
-
-class Topology:
-    def __init__(self, topology_dict):
-        self.topology = self._normalize(topology_dict)
+# -*- coding: utf-8 -*-
 
 
-topology_example = {
-    ("R1", "Eth0/0"): ("SW1", "Eth0/1"),
-    ("R2", "Eth0/0"): ("SW1", "Eth0/2"),
-    ("R2", "Eth0/1"): ("SW2", "Eth0/11"),
-    ("R3", "Eth0/0"): ("SW1", "Eth0/3"),
-    ("R3", "Eth0/1"): ("R4", "Eth0/0"),
-    ("R3", "Eth0/2"): ("R5", "Eth0/0"),
-    ("SW1", "Eth0/1"): ("R1", "Eth0/0"),
-    ("SW1", "Eth0/2"): ("R2", "Eth0/0"),
-    ("SW1", "Eth0/3"): ("R3", "Eth0/0"),
-}
+class Topology:  # создаем класс Topology
+    def __init__(self, topology_dict):  # объявляем функцию __init__
+        self.topology = self._normalize(topology_dict)  # сохраняем значение в атрибут self.topology
+
+    def _normalize(self, topology_dict):  # объявляем функцию _normalize
+        return {  # возвращаем результат
+            min(local, remote): max(local, remote)  # вызываем min
+            for local, remote in topology_dict.items()  # перебираем элементы
+        }  # выполняем эту строку

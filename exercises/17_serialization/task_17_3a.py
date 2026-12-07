@@ -36,3 +36,25 @@
 в файл topology.yaml. Он понадобится в следующем задании.
 
 """
+
+# -*- coding: utf-8 -*-
+
+import yaml  # подключаем модуль yaml
+import glob  # подключаем модуль glob
+from task_17_3 import parse_sh_cdp_neighbors  # импортируем нужные имена из модуля task_17_3
+
+
+def generate_topology_from_cdp(list_of_files, save_to_filename=None):  # объявляем функцию generate_topology_from_cdp
+    topology = {}  # создаем словарь topology
+    for filename in list_of_files:  # перебираем элементы
+        with open(filename) as f:  # открываем файл
+            topology.update(parse_sh_cdp_neighbors(f.read()))  # обновляем данные в topology
+    if save_to_filename:  # проверяем условие
+        with open(save_to_filename, "w") as f_out:  # открываем файл
+            yaml.dump(topology, f_out, default_flow_style=False)  # вызываем yaml.dump
+    return topology  # возвращаем результат
+
+
+if __name__ == "__main__":  # выполняем код только при запуске файла
+    f_list = glob.glob("sh_cdp_n_*")  # вызываем glob.glob и сохраняем результат в f_list
+    print(generate_topology_from_cdp(f_list, save_to_filename="topology.yaml"))  # выводим результат

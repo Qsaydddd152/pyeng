@@ -48,6 +48,7 @@ access_config_2 и убедиться, что в итоговом списке �
 
 """
 
+# Шаблон команд для настройки порта в режиме access
 access_mode_template = [
     "switchport mode access",
     "switchport access vlan",
@@ -56,8 +57,10 @@ access_mode_template = [
     "spanning-tree bpduguard enable",
 ]
 
+# Первый словарь с соответствием интерфейс - VLAN
 access_config = {"FastEthernet0/12": 10, "FastEthernet0/14": 11, "FastEthernet0/16": 17}
 
+# Второй словарь с соответствием интерфейс - VLAN для дополнительной проверки
 access_config_2 = {
     "FastEthernet0/03": 100,
     "FastEthernet0/07": 101,
@@ -65,6 +68,7 @@ access_config_2 = {
 }
 
 
+# Функция генерирует конфигурацию для access-портов
 def generate_access_config(intf_vlan_mapping, access_template):
     """
     intf_vlan_mapping - словарь с соответствием интерфейс-VLAN такого вида:
@@ -76,15 +80,27 @@ def generate_access_config(intf_vlan_mapping, access_template):
     Возвращает список всех портов в режиме access с конфигурацией на основе шаблона
     """
 
+    # Создаем пустой список для итоговых команд
     result = []
+    # Перебираем пары интерфейс - VLAN из словаря
     for intf, vlan in intf_vlan_mapping.items():
+        # Добавляем команду перехода в режим интерфейса
         result.append(f"interface {intf}")
+        # Перебираем команды шаблона для access-порта
         for command in access_template:
+            # Проверяем, что команда задает номер access VLAN
             if command.endswith("access vlan"):
+                # Добавляем к команде номер VLAN
                 result.append(f"{command} {vlan}")
+            # Для всех остальных команд шаблона
             else:
+                # Добавляем команду без изменений
                 result.append(command)
+    # Возвращаем готовый список команд
     return result
 
 
-print("\n".join(generate_access_config(access_config, access_mode_template)))
+# Демонстрация работы функции при запуске файла напрямую
+if __name__ == "__main__":
+    # Выводим конфигурацию для словаря access_config
+    print("\n".join(generate_access_config(access_config, access_mode_template)))
